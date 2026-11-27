@@ -694,6 +694,88 @@ El backend concentró la mayor parte de los commits granulares: Miguel creó la 
 
 La integración reveló diferencias entre identificadores de empresa, representación de tramos, datos disponibles y rutas de operación. Las correcciones quedaron trazadas en `1ea7d7b`, `95d452b` y `4264b4c`. El aprendizaje técnico observable fue que la ejecución local o con Fake API no garantizaba el comportamiento en producción: hubo que verificar persistencia MySQL, contratos HTTP reales y redirecciones entre la Landing Page y la aplicación. Los acuerdos de retrospectiva del equipo permanecen pendientes de su acta.
 
+### 5.2.4. Sprint 4
+<a id="5-2-4-sprint-4"></a>
+
+El Sprint 4 se planifica como una iteración de **corrección, seguridad y validación integral** de la versión conectada a ASP.NET Core y MySQL. El Sprint 3 dejó operativos los módulos principales y los despliegues; por ello, el trabajo siguiente se concentra en cerrar brechas comprobables del recorrido y en verificar los escenarios de aceptación de las historias existentes. Esta sección es un plan inicial y no registra tareas futuras como completadas.
+
+#### 5.2.4.1. Sprint Planning 4
+<a id="5-2-4-1-sprint-planning-4"></a>
+
+| Campo | Detalle |
+|:---|:---|
+| Sprint # | Sprint 4 |
+| Sprint Planning Background | Autoevaluación del Sprint 3 a partir del código integrado de frontend y backend, los registros de validación de 5.3 y la evaluación heurística preliminar. No se dispone todavía de correcciones del docente. |
+| Date / Time / Location | Por acordar con el equipo; registrar fecha, hora y medio cuando se realice la reunión. |
+| Prepared By | Pancorbo Amorós, Italo Raul, como propuesta inicial de coordinación; confirmar en el acta. |
+| Attendees | Por registrar en el acta. Se propone convocar a los cinco integrantes del Sprint 3. |
+| Sprint 3 Review Summary | Se integraron la aplicación web, servicios ASP.NET Core y MySQL; se publicaron frontend y backend en Railway, la landing en GitHub Pages y la referencia OpenAPI/Scalar. El tablero del Sprint 3 muestra 13 tarjetas en Done. Esto no equivale a validar todos los escenarios de aceptación. |
+| Sprint 3 Retrospective Summary | **Autoevaluación preliminar, no acta de retrospectiva:** faltan pruebas documentadas de autorización y aislamiento entre empresas, adjuntos de evidencia con el backend real, trazabilidad completa de alertas e incidencias y contenido detallado del PDF. En 5.3 también quedan respuestas de entrevistas y conclusiones por contrastar. |
+| Sprint Goal & User Stories | Mejorar el acceso seguro a datos por empresa y permiso, cerrar la trazabilidad alerta–incidencia, completar la evidencia de campo y comprobar que el reporte presenta datos verificables por proyecto y periodo. Historias a mejorar: US16, US17, US18, US21, US22, US24, US25, US26, US30, US36, US41, US43, US45, US53 y US54. |
+| Criterio de revisión | Demostrar con una cuenta de prueba el recorrido: acceso → proyecto/tramo → punto y lectura → alerta → incidencia/acción/evidencia → reporte. Repetirlo después de cerrar y abrir sesión; probar también un usuario sin permiso y otra empresa. Registrar resultados y limitaciones. |
+| Sprint 4 Velocity / Sum of Story Points | Por estimar en el Planning. No se infiere velocidad a partir de los commits ni se suman de nuevo los puntos de historias parcialmente implementadas. |
+
+**Alcance y prioridades.** La prioridad alta es impedir acceso indebido a datos y acciones de otra empresa: la revisión local del backend identificó controladores operativos que no declaran autorización y una consulta de proyectos sin filtro de empresa. Antes de cambiar contratos se debe verificar el comportamiento de la versión desplegada y coordinar el envío de credenciales desde el frontend. Después se abordarán el vínculo bidireccional entre alertas e incidencias, la ayuda de PK, los archivos de evidencia y la revisión del PDF. Los ajustes locales de navegación alerta–incidencia y ayuda de PK del frontend quedan **por integrar, probar y desplegar**; no se cuentan como entregados en este informe.
+
+**Definición de terminado propuesta.** Cada tarjeta deberá enlazar historia y criterio de aceptación, incluir responsable y revisor, tener cambio integrado en la rama acordada, superar las comprobaciones pertinentes, aportar una captura o resultado reproducible del flujo real y registrar cualquier restricción. La demostración final debe usar datos de prueba y distinguir claramente funciones reales de las que sigan simuladas.
+
+#### 5.2.4.2. Aspect Leaders and Collaborators
+<a id="5-2-4-2-aspect-leaders-and-collaborators"></a>
+
+La siguiente distribución **se propone para el Planning** según los contextos trabajados en Sprint 3. No representa una asignación aceptada ni una medición de aportes futuros. Cada responsable deberá acordar un segundo integrante para revisión e integración.
+
+| Integrante | Aspecto principal propuesto | Colaboración necesaria |
+|:---|:---|:---|
+| Roman Lopez, Miguel Angel Junior | Autenticación, autorización y permisos en la API (US25, US26, US41). | Coordinar con frontend y otros controladores el contrato de identidad y respuestas 401/403. |
+| Guillen Chavez, Eduardo Martín | Contratos y persistencia de proyectos e incidencias, con aislamiento por empresa y evidencia de campo (US22, US36, US43). | Revisar las integraciones entre contextos y el esquema de almacenamiento de adjuntos. |
+| Salcedo Muñoz, Andy Alfredo Hipolito | Alertas, criterios de riesgo y vínculo con incidencias (US16, US17, US18, US45). | Revisar junto al frontend la selección de la alerta correcta y el significado de los estados. |
+| Taza Curay, Eduardo Miguel | Consolidación del reporte y documento PDF (US24, US53, US54). | Contrastar las fuentes de mediciones, alertas, incidencias y evidencias con los equipos de backend. |
+| Pancorbo Amorós, Italo Raul | Recorrido y estados de la aplicación web, navegación, ayuda de PK e integración final (US16, US18, US30, US43). | Coordinar las pruebas de extremo a extremo y el despliegue de frontend y landing. |
+
+#### 5.2.4.3. Sprint Backlog 4
+<a id="5-2-4-3-sprint-backlog-4"></a>
+
+Estas tarjetas son una **propuesta inicial** para el tablero del Sprint 4. Las horas y los Story Points deben estimarse con los responsables; el estado se actualizará a partir de evidencia de implementación, revisión y prueba.
+
+| Story Id | Story Title | Task Id | Task Title | Task Description / acceptance check | Estimation (Hours) | Assigned To (propuesto) | Status |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| US25 / US26 / US41 | Colaboradores, permisos y JWT | T4-01 | Proteger operaciones y aislar empresas | Revisar los controladores operativos, exigir identidad y permiso donde corresponda y derivar la empresa de la sesión. Verificar 401 sin sesión, 403 sin permiso y ausencia de datos de otra empresa. | Por estimar | Roman Lopez, Miguel Angel Junior | Planificado; por confirmar |
+| US22 / US36 / US43 | Evidencia de campo, trazabilidad y proyectos vía API | T4-02 | Persistencia y contratos de evidencia y proyectos | Validar el alcance por empresa de proyectos y tramos; definir y completar la recepción o almacenamiento de adjuntos de evidencia en el backend real, con límites de tipo/tamaño y asociación a una incidencia. | Por estimar | Guillen Chavez, Eduardo Martín | Planificado; por confirmar |
+| US16 / US17 / US18 / US45 | Consulta y evaluación de alertas e incidencias | T4-03 | Trazabilidad de alerta a incidencia | Verificar que el valor, umbral, riesgo y hora se interpretan de forma consistente; abrir la incidencia desde la alerta y volver a la alerta específica. Distinguir el estado del expediente del nivel de riesgo. | Por estimar | Salcedo Muñoz, Andy Alfredo Hipolito | Planificado; por confirmar |
+| US24 / US53 / US54 | Reporte ambiental y exportación PDF | T4-04 | Reporte con fuentes rastreables | Contrastar el PDF generado con los datos del periodo; identificar proyecto, tramo, fechas, mediciones, incidencias y evidencias disponibles. Mostrar claramente las fuentes ausentes y mantener la advertencia de que no certifica cumplimiento. | Por estimar | Taza Curay, Eduardo Miguel | Planificado; por confirmar |
+| US16 / US18 / US30 / US43 | Flujo de proyectos, tramos y alertas | T4-05 | Integración y claridad del frontend | Integrar y comprobar el enlace bidireccional alerta–incidencia y la explicación de PK; revisar errores, estados vacíos y navegación del recorrido completo con la API real. | Por estimar | Pancorbo Amorós, Italo Raul | Planificado; por confirmar |
+| US21 / US22 / US24 / US26 | Cierre con evidencia, reportes y permisos | T4-06 | Validación integral y regresión | Ejecutar casos positivos y negativos con dos empresas y dos roles, cerrar y reabrir sesión, comprobar persistencia y registrar resultado, captura y defecto de cada paso. | Por estimar | Equipo completo; revisor por tarjeta | Planificado; por confirmar |
+
+**Dependencias para ordenar el tablero.** T4-01 y el alcance por empresa de T4-02 preceden a la prueba integral de permisos. El contrato de adjuntos de T4-02 precede a la integración de evidencia en el frontend y a la verificación del PDF de T4-04. T4-03 y T4-05 deben acordar los parámetros de navegación. T4-06 es la revisión conjunta, no un sustituto de las pruebas de cada tarjeta. El enlace y la captura del tablero del Sprint 4 se añadirán después de crearlo.
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+<a id="5-2-4-4-development-evidence-for-sprint-review"></a>
+
+Al cierre, registrar los cambios integrados de cada repositorio con su enlace, autor, tarea, efecto verificable y revisión. **La tabla de commits se deja vacía hasta que existan cambios del Sprint 4.**
+
+| Task Id | Repositorio y rama | Commit / enlace | Autor | Cambio comprobado | Revisión |
+|:---|:---|:---|:---|:---|:---|
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+<a id="5-2-4-5-execution-evidence-for-sprint-review"></a>
+
+Evidencia a reunir: capturas o grabación del recorrido completo con datos de prueba; resultados de acceso autorizado y denegado; consulta de datos después de volver a iniciar sesión; alta de evidencia; transición de la incidencia; y comparación entre fuentes del periodo y PDF. Registrar URL o entorno, fecha, pasos y resultado esperado/observado. No se declara todavía ningún caso como aprobado.
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+<a id="5-2-4-6-services-documentation-evidence-for-sprint-review"></a>
+
+Actualizar OpenAPI/Scalar cuando cambien rutas, cuerpos, permisos o respuestas de error. Conservar ejemplos de 401/403, límites de adjuntos, filtrado por empresa y esquema del reporte. Añadir enlaces o capturas de las operaciones efectivamente publicadas en la revisión.
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+<a id="5-2-4-7-software-deployment-evidence-for-sprint-review"></a>
+
+Registrar los despliegues de backend y frontend solo después de integrarlos: commit desplegado, estado del servicio, migraciones necesarias, variables de entorno sin revelar secretos y prueba de humo del recorrido público. La Landing Page se incluirá si recibe cambios durante este sprint.
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+<a id="5-2-4-8-team-collaboration-insights-during-sprint"></a>
+
+Al finalizar, documentar fecha y asistentes del Planning y la Review, decisiones de prioridad, revisores por tarjeta, bloqueos resueltos y aprendizaje de la retrospectiva. Contar commits únicos y merges solo con un rango de fechas acordado; describir aportes por entregable y no usar el número de commits como medida de desempeño. Los resultados de entrevistas y la reevaluación heurística se actualizarán en 5.3 con respuestas verificadas, no con ejemplos de guion.
+
 ## 5.3. Validation Interviews
 <a id="5-3-validation-interviews"></a>
 
