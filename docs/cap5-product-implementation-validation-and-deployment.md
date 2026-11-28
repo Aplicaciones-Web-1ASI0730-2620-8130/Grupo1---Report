@@ -798,7 +798,25 @@ Actualizar OpenAPI/Scalar cuando cambien rutas, cuerpos, permisos o respuestas d
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 <a id="5-2-4-7-software-deployment-evidence-for-sprint-review"></a>
 
-Registrar los despliegues de backend y frontend solo después de integrarlos: commit desplegado, estado del servicio, migraciones necesarias, variables de entorno sin revelar secretos y prueba de humo del recorrido público. La Landing Page se incluirá si recibe cambios durante este sprint.
+Las capturas del entorno `production` de Railway muestran los servicios EcoRoad-FrontEnd, EcoRoad-Back-End y MySQL en línea. Las vistas de despliegue de frontend y backend muestran una versión activa y el mensaje `Deployment successful`. La vista de MySQL muestra las tablas de la base de datos importada, incluida `__EFMigrationsHistory`. Estas capturas acreditan el estado observado de los servicios y la presencia del esquema; la validación del recorrido funcional se documentará por separado en 5.2.4.5.
+
+![Sprint 4: servicios frontend, backend y MySQL en línea en Railway](/assets/images/chapter5/Sprint4-Railway-Services.jpg)
+
+*Figura. Servicios de EcoRoad en el entorno production de Railway. Fuente: captura del equipo.*
+
+![Sprint 4: despliegue activo y exitoso del frontend en Railway](/assets/images/chapter5/Sprint4-Frontend-Deployment.jpg)
+
+*Figura. Despliegue del frontend marcado como Active y Deployment successful. Fuente: captura del equipo.*
+
+![Sprint 4: despliegue activo y exitoso del backend en Railway](/assets/images/chapter5/Sprint4-Backend-Deployment.jpg)
+
+*Figura. Despliegue del backend marcado como Active y Deployment successful. Fuente: captura del equipo.*
+
+![Sprint 4: tablas visibles en el servicio MySQL de Railway](/assets/images/chapter5/Sprint4-Railway-MySQL-Tables.png)
+
+*Figura. Tablas visibles en MySQL, entre ellas el historial de migraciones de EF Core. Fuente: captura del equipo.*
+
+La base importada contenía las migraciones en una tabla cuyo nombre estaba en minúsculas. En Railway se copiaron los 11 registros a `__EFMigrationsHistory`, que el backend consulta al iniciar; después de reiniciar el servicio, el despliegue quedó activo. Falta registrar los IDs exactos de los commits desplegados y una prueba de humo del acceso público con datos persistidos. No se incluyen valores de conexión ni secretos.
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 <a id="5-2-4-8-team-collaboration-insights-during-sprint"></a>
