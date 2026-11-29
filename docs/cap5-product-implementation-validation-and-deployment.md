@@ -858,6 +858,14 @@ Las vistas de GitHub Insights → Contributors de [EcoRoad-Back-End](https://git
 
 Para la semana **21–28 de noviembre de 2026**, GitHub Pulse muestra **13 commits en `main` de cuatro autores** en el backend y **17 commits en `main` de cinco autores** en el frontend, excluidos los merges. En ambas vistas se observan cero pull requests fusionados durante ese intervalo. Estos datos corresponden al filtro `Period: 1 week`; no sustituyen el cotejo de cada commit con su tarea.
 
+| Repositorio | Autores en Pulse | Commits en `main` (sin merges) | Commits en todas las ramas (sin merges) |
+|:---|---:|---:|---:|
+| EcoRoad-Back-End | 4 | 13 | 14 |
+| EcoRoad-FrontEnd | 5 | 17 | 17 |
+| **Total entre repositorios** | **5 cuentas distintas** | **30** | **31** |
+
+El total de autores distintos se obtiene de las cuentas visibles en ambos repositorios, sin sumar dos veces a una misma persona. Los 30 commits en `main` son la suma de los conteos de Pulse para los dos repositorios; no equivalen a 30 historias o tareas terminadas.
+
 ![Sprint 4: GitHub Pulse del backend, semana del 21 al 28 de noviembre](/assets/images/chapter5/Sprint4-Backend-Pulse-Week.png)
 
 *Figura. Resumen semanal de actividad del repositorio backend. Fuente: GitHub Pulse, captura del equipo.*
