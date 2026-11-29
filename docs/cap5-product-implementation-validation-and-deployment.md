@@ -794,10 +794,35 @@ Cada fila de la tabla se vincula con la tarea T4 del backlog que corresponde a l
 
 Los IDs anteriores se contrastaron con el historial local de Git para el 27 y 28/11/2026; el ajuste de frontend de US24 para T4-06 se localizó dentro del commit `bdcb5e5` de `Andy777sdw`, mientras que el commit inicial de frontend de US26 para T4-01 sigue pendiente de identificar y se completará cuando el equipo lo confirme. El cambio del informe no demuestra por sí mismo que la versión esté desplegada. Al desplegar el cambio de US41, los JWT anteriores sin audiencia dejarán de ser válidos y los usuarios tendrán que iniciar sesión de nuevo. **US26 y T4-01 siguen en curso**: falta compilar y probar el backend con cuentas de dos empresas y roles distintos, revisar la autorización y el aislamiento de los demás controladores operativos, y confirmar el permiso `ManageProjects` en los usuarios existentes (la asignación del rol actualiza sus permisos predeterminados).
 
+**Evidencia adicional: Landing Page y datos de demostración.** Además de las tareas T4, el 29/11/2026 se integraron cambios transversales para conectar la Landing Page con la aplicación y para poblar la base de datos con proyectos de demostración. No corresponden a una tarea T4 del backlog.
+
+| Repository | Branch | Commit Id | Task Id | Autor (GitHub) | Commit Message | Change | Committed on (Date) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| EcoRoad-LandingPage | `main` | `18a7240` | Transversal | `MiguelRomn` | `fix(landing): build sign-in and register links from the app base URL` | Evita que los enlaces de inicio de sesión y registro dupliquen la ruta `/iam/login` al construirlos desde la URL base de la aplicación. | 2026-11-29 |
+| EcoRoad-LandingPage | `main` | `cba7664` | Transversal | `MiguelRomn` | `fix(landing): align product claims with the web application` | Reemplaza cifras y funciones que la aplicación no ofrece por descripciones coherentes con sus módulos. | 2026-11-29 |
+| EcoRoad-LandingPage | `main` | `dbca50d` | Transversal | `MiguelRomn` | `feat(landing): route each target segment to the web application` | Agrega botones por segmento que abren el registro con `?segment=`. | 2026-11-29 |
+| EcoRoad-LandingPage | `main` | `2cff75c` | Transversal | `MiguelRomn` | `feat(i18n): translate the whole landing page to Spanish` | El selector de idioma traduce todos los textos con un diccionario. | 2026-11-29 |
+| EcoRoad-LandingPage | `main` | `96d88e3` | Transversal | `MiguelRomn` | `feat(landing): add page metadata and team member names` | Agrega metadatos de la página y los nombres de los integrantes. | 2026-11-29 |
+| EcoRoad-LandingPage | `main` | `f9d42cb` | Transversal | `MiguelRomn` | `feat(landing): preselect the chosen plan in the registration form` | Los botones de plan abren el registro con `?plan=`. | 2026-11-29 |
+| EcoRoad-FrontEnd | `develop` | `5eedc2b` | Transversal | `MiguelRomn` | `chore(scripts): add demo data seeding script for the real API` | Agrega `scripts/seed-demo-data.mjs`, que registra proyectos de demostración por la API real. | 2026-11-29 |
+| EcoRoad-FrontEnd | `develop` | `6698f0f` | Transversal | `MiguelRomn` | `feat(commercial): prefill company type and plan from landing links` | El formulario de registro lee `segment` y `plan` y preselecciona tipo de empresa y plan. | 2026-11-29 |
+
+Los commits se integraron mediante los Pull Requests #1 de EcoRoad-LandingPage y #18 de EcoRoad-FrontEnd. Los cambios de la Landing Page dependen de que GitHub Pages publique `main`; esta tabla no acredita por sí sola la publicación.
+
 #### 5.2.4.5. Execution Evidence for Sprint Review
 <a id="5-2-4-5-execution-evidence-for-sprint-review"></a>
 
 Evidencia a reunir: capturas o grabación del recorrido completo con datos de prueba; resultados de acceso autorizado y denegado; consulta de datos después de volver a iniciar sesión; alta de evidencia; transición de la incidencia; y comparación entre fuentes del periodo y PDF. Registrar URL o entorno, fecha, pasos y resultado esperado/observado. No se declara todavía ningún caso como aprobado.
+
+**Carga de datos de demostración (29/11/2026).** El script `scripts/seed-demo-data.mjs` se ejecutó con la cuenta de demostración del rol CompanyAdmin de la empresa `demo-company` contra el backend desplegado en Railway. Siguió el orden recomendado del enunciado: proyecto, tramos con PK, puntos de monitoreo, sensores asignados, calibrados y activados, mediciones manuales, alerta, incidencia con responsable, acción correctiva al 60 %, evidencia en PDF verificada por descarga y reporte PDF.
+
+| Código | Proyecto de demostración | Tramos | Mediciones | Alerta | Incidencia | Reporte |
+| --- | --- | --- | --- | --- | --- | --- |
+| `DEMO-CLN-01` | Carretera Cañete - Lunahuaná | 2 | 8 | Critical, PM10 = 212 µg/m³ | Asignada, acción al 60 %, evidencia descargable, cerrada | 8 mediciones referenciadas |
+| `DEMO-CHL-02` | Mantenimiento Evitamiento Chilca | 1 | 4 | Warning, LAeq = 81 dB(A) | Asignada, acción al 60 %, evidencia descargable | 4 mediciones referenciadas |
+| `DEMO-MAL-03` | Rehabilitación accesos Puente Mala | 2 | 4 | Critical, pH = 9,3 | Asignada, acción al 60 %, evidencia descargable | 4 mediciones referenciadas |
+
+Los datos son de demostración y se identifican con el prefijo `DEMO`. Queda pendiente registrar con capturas la consulta de estos datos desde otra cuenta de la misma empresa después de cerrar sesión y volver a entrar, y el contraste de cada PDF con lo que muestra la aplicación. El PDF permite revisar referencias y cantidades; no es una certificación de cumplimiento ambiental.
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 <a id="5-2-4-6-services-documentation-evidence-for-sprint-review"></a>
