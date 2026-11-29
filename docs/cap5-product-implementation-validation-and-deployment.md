@@ -746,7 +746,9 @@ Estas tarjetas son una **propuesta inicial** para el tablero del Sprint 4. Las h
 | US16 / US18 / US30 / US43 | Flujo de proyectos, tramos y alertas | T4-05 | Integración y claridad del frontend | Integrar y comprobar el enlace bidireccional alerta–incidencia y la explicación de PK; revisar errores, estados vacíos y navegación del recorrido completo con la API real. | Por estimar | Pancorbo Amorós, Italo Raul | Planificado; por confirmar |
 | US21 / US22 / US24 / US26 | Cierre con evidencia, reportes y permisos | T4-06 | Validación integral y regresión | Ejecutar casos positivos y negativos con dos empresas y dos roles, cerrar y reabrir sesión, comprobar persistencia y registrar resultado, captura y defecto de cada paso. | Por estimar | Equipo completo; revisor por tarjeta | Planificado; por confirmar |
 
-**Dependencias para ordenar el tablero.** T4-01 y el alcance por empresa de T4-02 preceden a la prueba integral de permisos. El contrato de adjuntos de T4-02 precede a la integración de evidencia en el frontend y a la verificación del PDF de T4-04. T4-03 y T4-05 deben acordar los parámetros de navegación. T4-06 es la revisión conjunta, no un sustituto de las pruebas de cada tarjeta. El enlace y la captura del tablero del Sprint 4 se añadirán después de crearlo.
+**Dependencias para ordenar el tablero.** T4-01 y el alcance por empresa de T4-02 preceden a la prueba integral de permisos. El contrato de adjuntos de T4-02 precede a la integración de evidencia en el frontend y a la verificación del PDF de T4-04. T4-03 y T4-05 deben acordar los parámetros de navegación. T4-06 es la revisión conjunta, no un sustituto de las pruebas de cada tarjeta. El tablero del Sprint 4 registra las tarjetas T4-01 a T4-06 con su responsable; la captura se añadirá cuando las tarjetas estén actualizadas con su estado.
+
+[Tablero de Trello: Sprint 4 - EcoRoad](https://trello.com/invite/b/6b0a24e62cbadef2c6fd5dac/ATTI29f4f6ebe44f171f4e72ff42ece8ce12B29EEC9B/sprint-4-ecoroad)
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 <a id="5-2-4-4-development-evidence-for-sprint-review"></a>
