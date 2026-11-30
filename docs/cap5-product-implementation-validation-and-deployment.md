@@ -735,20 +735,24 @@ La siguiente distribución **se propone para el Planning** según los contextos 
 #### 5.2.4.3. Sprint Backlog 4
 <a id="5-2-4-3-sprint-backlog-4"></a>
 
-Estas tarjetas son una **propuesta inicial** para el tablero del Sprint 4. Las horas y los Story Points deben estimarse con los responsables; el estado se actualizará a partir de evidencia de implementación, revisión y prueba.
+Las filas T4-01 a T4-06 agrupan las historias por objetivo técnico en este informe. En la captura actualizada del tablero de Trello, las diez tarjetas visibles por el contador están en `Done`, mientras `To do`, `In Process` y `To Review` muestran cero. Ese estado registra el cierre del tablero; no sustituye la verificación de todos los criterios de aceptación. Las horas de las tarjetas que no se leen en la captura y los Story Points no se infieren.
 
 | Story Id | Story Title | Task Id | Task Title | Task Description / acceptance check | Estimation (Hours) | Assigned To (propuesto) | Status |
 |:---|:---|:---|:---|:---|:---|:---|:---|
-| US25 / US26 / US41 | Colaboradores, permisos y JWT | T4-01 | Proteger operaciones y aislar empresas | Revisar los controladores operativos, exigir identidad y permiso donde corresponda y derivar la empresa de la sesión. Verificar 401 sin sesión, 403 sin permiso y ausencia de datos de otra empresa. | Por estimar | Roman Lopez, Miguel Angel Junior | Planificado; por confirmar |
-| US22 / US36 / US43 | Evidencia de campo, trazabilidad y proyectos vía API | T4-02 | Persistencia y contratos de evidencia y proyectos | Validar el alcance por empresa de proyectos y tramos; definir y completar la recepción o almacenamiento de adjuntos de evidencia en el backend real, con límites de tipo/tamaño y asociación a una incidencia. | Por estimar | Guillen Chavez, Eduardo Martín | Planificado; por confirmar |
-| US16 / US17 / US18 / US45 | Consulta y evaluación de alertas e incidencias | T4-03 | Trazabilidad de alerta a incidencia | Verificar que el valor, umbral, riesgo y hora se interpretan de forma consistente; abrir la incidencia desde la alerta y volver a la alerta específica. Distinguir el estado del expediente del nivel de riesgo. | Por estimar | Salcedo Muñoz, Andy Alfredo Hipolito | Planificado; por confirmar |
-| US24 / US53 / US54 | Reporte ambiental y exportación PDF | T4-04 | Reporte con fuentes rastreables | Contrastar el PDF generado con los datos del periodo; identificar proyecto, tramo, fechas, mediciones, incidencias y evidencias disponibles. Mostrar claramente las fuentes ausentes y mantener la advertencia de que no certifica cumplimiento. | Por estimar | Taza Curay, Eduardo Miguel | Planificado; por confirmar |
-| US16 / US18 / US30 / US43 | Flujo de proyectos, tramos y alertas | T4-05 | Integración y claridad del frontend | Integrar y comprobar el enlace bidireccional alerta–incidencia y la explicación de PK; revisar errores, estados vacíos y navegación del recorrido completo con la API real. | Por estimar | Pancorbo Amorós, Italo Raul | Planificado; por confirmar |
-| US21 / US22 / US24 / US26 | Cierre con evidencia, reportes y permisos | T4-06 | Validación integral y regresión | Ejecutar casos positivos y negativos con dos empresas y dos roles, cerrar y reabrir sesión, comprobar persistencia y registrar resultado, captura y defecto de cada paso. | Por estimar | Equipo completo; revisor por tarjeta | Planificado; por confirmar |
+| US25 / US26 / US41 | Colaboradores, permisos y JWT | T4-01 | Proteger operaciones y aislar empresas | Revisar los controladores operativos, exigir identidad y permiso donde corresponda y derivar la empresa de la sesión. Verificar 401 sin sesión, 403 sin permiso y ausencia de datos de otra empresa. | Por estimar | Roman Lopez, Miguel Angel Junior | Tablero: 10 Done; agrupación T4 no individualizada |
+| US22 / US36 / US43 | Evidencia de campo, trazabilidad y proyectos vía API | T4-02 | Persistencia y contratos de evidencia y proyectos | Validar el alcance por empresa de proyectos y tramos; definir y completar la recepción o almacenamiento de adjuntos de evidencia en el backend real, con límites de tipo/tamaño y asociación a una incidencia. | Por estimar | Guillen Chavez, Eduardo Martín | Tablero: 10 Done; agrupación T4 no individualizada |
+| US16 / US17 / US18 / US45 | Consulta y evaluación de alertas e incidencias | T4-03 | Trazabilidad de alerta a incidencia | Verificar que el valor, umbral, riesgo y hora se interpretan de forma consistente; abrir la incidencia desde la alerta y volver a la alerta específica. Distinguir el estado del expediente del nivel de riesgo. | Por estimar | Salcedo Muñoz, Andy Alfredo Hipolito | Tablero: 10 Done; agrupación T4 no individualizada |
+| US24 / US53 / US54 | Reporte ambiental y exportación PDF | T4-04 | Reporte con fuentes rastreables | Contrastar el PDF generado con los datos del periodo; identificar proyecto, tramo, fechas, mediciones, incidencias y evidencias disponibles. Mostrar claramente las fuentes ausentes y mantener la advertencia de que no certifica cumplimiento. | Por estimar | Taza Curay, Eduardo Miguel | Tablero: 10 Done; agrupación T4 no individualizada |
+| US16 / US18 / US30 / US43 | Flujo de proyectos, tramos y alertas | T4-05 | Integración y claridad del frontend | Integrar y comprobar el enlace bidireccional alerta–incidencia y la explicación de PK; revisar errores, estados vacíos y navegación del recorrido completo con la API real. | Por estimar | Pancorbo Amorós, Italo Raul | Tablero: 10 Done; agrupación T4 no individualizada |
+| US21 / US22 / US24 / US26 | Cierre con evidencia, reportes y permisos | T4-06 | Validación integral y regresión | Ejecutar casos positivos y negativos con dos empresas y dos roles, cerrar y reabrir sesión, comprobar persistencia y registrar resultado, captura y defecto de cada paso. | Por estimar | Equipo completo; revisor por tarjeta | Tablero: 10 Done; agrupación T4 no individualizada |
 
-**Dependencias para ordenar el tablero.** T4-01 y el alcance por empresa de T4-02 preceden a la prueba integral de permisos. El contrato de adjuntos de T4-02 precede a la integración de evidencia en el frontend y a la verificación del PDF de T4-04. T4-03 y T4-05 deben acordar los parámetros de navegación. T4-06 es la revisión conjunta, no un sustituto de las pruebas de cada tarjeta. El tablero del Sprint 4 registra las tarjetas T4-01 a T4-06 con su responsable; la captura se añadirá cuando las tarjetas estén actualizadas con su estado.
+**Dependencias para ordenar el tablero.** T4-01 y el alcance por empresa de T4-02 preceden a la prueba integral de permisos. El contrato de adjuntos de T4-02 precede a la integración de evidencia en el frontend y a la verificación del PDF de T4-04. T4-03 y T4-05 deben acordar los parámetros de navegación. T4-06 es la revisión conjunta, no un sustituto de las pruebas de cada tarjeta. La captura permite comprobar los contadores de columnas y leer algunas tarjetas, pero no todas las diez ni su correspondencia exacta con cada agrupación T4.
 
-[Tablero de Trello: Sprint 4 - EcoRoad](https://trello.com/invite/b/6b0a24e62cbadef2c6fd5dac/ATTI29f4f6ebe44f171f4e72ff42ece8ce12B29EEC9B/sprint-4-ecoroad)
+[Tablero de Trello: Sprint 4 - EcoRoad](https://trello.com/invite/b/6b0a24e62cbadef2c6fd5dac/ATTI85db741183cb1d16c9b05b69172642ed39DD4177/sprint-4-ecoroad)
+
+![Sprint 4: tablero de Trello con diez tarjetas en Done](/assets/images/chapter5/Sprint4-Trello-Done.png)
+
+*Figura. Estado del tablero al cierre observado: diez tarjetas en Done y cero en las otras columnas. Fuente: captura del equipo.*
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 <a id="5-2-4-4-development-evidence-for-sprint-review"></a>
@@ -792,7 +796,7 @@ Cada fila de la tabla se vincula con la tarea T4 del backlog que corresponde a l
 | EcoRoad-Back-End | `main` | `f0522ac` | T4-06 | `Andy777sdw` | `fix(commercial): seed active subscription for demo users` | Corrige la suscripción activa de las cuentas de demostración durante la puesta en marcha. | 2026-11-28 | 2026-11-28 |
 | EcoRoad-Back-End | `main` | `a82e69e` | T4-06 | `Andy777sdw` | `fix(iam): restore project permission for existing demo admin.` | Restablece el permiso de proyectos del administrador de demostración existente. | 2026-11-28 | 2026-11-28 |
 
-Los IDs anteriores se contrastaron con el historial local de Git para el 27 y 28/11/2026; el ajuste de frontend de US24 para T4-06 se localizó dentro del commit `bdcb5e5` de `Andy777sdw`, mientras que el commit inicial de frontend de US26 para T4-01 sigue pendiente de identificar y se completará cuando el equipo lo confirme. El cambio del informe no demuestra por sí mismo que la versión esté desplegada. Al desplegar el cambio de US41, los JWT anteriores sin audiencia dejarán de ser válidos y los usuarios tendrán que iniciar sesión de nuevo. **US26 y T4-01 siguen en curso**: falta compilar y probar el backend con cuentas de dos empresas y roles distintos, revisar la autorización y el aislamiento de los demás controladores operativos, y confirmar el permiso `ManageProjects` en los usuarios existentes (la asignación del rol actualiza sus permisos predeterminados).
+Los IDs anteriores se contrastaron con el historial local de Git para el 27 y 28/11/2026; el ajuste de frontend de US24 para T4-06 se localizó dentro del commit `bdcb5e5` de `Andy777sdw`, mientras que el commit inicial de frontend de US26 para T4-01 sigue pendiente de identificar y se completará cuando el equipo lo confirme. El cambio del informe no demuestra por sí mismo que la versión esté desplegada. Al desplegar el cambio de US41, los JWT anteriores sin audiencia dejarán de ser válidos y los usuarios tendrán que iniciar sesión de nuevo. **El cierre de la tarjeta en Trello no acredita toda la regresión de US26 y T4-01**: falta documentar pruebas con dos empresas y roles distintos y revisar la autorización de los demás controladores operativos. Según la regla funcional indicada por el equipo, solo el rol manager crea proyectos; los demás roles pueden consultarlos y aportar información dentro de los permisos concedidos. La captura de acceso restringido documenta la interfaz de denegación, pero no el rol ni la operación que la produjo.
 
 **Evidencia adicional: Landing Page y datos de demostración.** Además de las tareas T4, el 29/11/2026 se integraron cambios transversales para conectar la Landing Page con la aplicación y para poblar la base de datos con proyectos de demostración. No corresponden a una tarea T4 del backlog.
 
@@ -812,7 +816,7 @@ Los commits se integraron mediante los Pull Requests #1 de EcoRoad-LandingPage y
 #### 5.2.4.5. Execution Evidence for Sprint Review
 <a id="5-2-4-5-execution-evidence-for-sprint-review"></a>
 
-Evidencia a reunir: capturas o grabación del recorrido completo con datos de prueba; resultados de acceso autorizado y denegado; consulta de datos después de volver a iniciar sesión; alta de evidencia; transición de la incidencia; y comparación entre fuentes del periodo y PDF. Registrar URL o entorno, fecha, pasos y resultado esperado/observado. No se declara todavía ningún caso como aprobado.
+El recorrido de Sprint Review usa datos de demostración en la aplicación pública de Railway. Las capturas siguientes acreditan consulta de proyectos y tramos, visualización del monitoreo y una interfaz de acceso restringido. Siguen pendientes resultados identificados de acceso autorizado y denegado, alta de evidencia desde la interfaz, transición de incidencia y cotejo entre fuentes del periodo y PDF.
 
 **Carga de datos de demostración (29/11/2026).** El script `scripts/seed-demo-data.mjs` se ejecutó con la cuenta de demostración del rol CompanyAdmin de la empresa `demo-company` contra el backend desplegado en Railway. Siguió el orden recomendado del enunciado: proyecto, tramos con PK, puntos de monitoreo, sensores asignados, calibrados y activados, mediciones manuales, alerta, incidencia con responsable, acción correctiva al 60 %, evidencia en PDF verificada por descarga y reporte PDF.
 
@@ -822,7 +826,29 @@ Evidencia a reunir: capturas o grabación del recorrido completo con datos de pr
 | `DEMO-CHL-02` | Mantenimiento Evitamiento Chilca | 1 | 4 | Warning, LAeq = 81 dB(A) | Asignada, acción al 60 %, evidencia descargable | 4 mediciones referenciadas |
 | `DEMO-MAL-03` | Rehabilitación accesos Puente Mala | 2 | 4 | Critical, pH = 9,3 | Asignada, acción al 60 %, evidencia descargable | 4 mediciones referenciadas |
 
-Los datos son de demostración y se identifican con el prefijo `DEMO`. Queda pendiente registrar con capturas la consulta de estos datos desde otra cuenta de la misma empresa después de cerrar sesión y volver a entrar, y el contraste de cada PDF con lo que muestra la aplicación. El PDF permite revisar referencias y cantidades; no es una certificación de cumplimiento ambiental.
+Los datos son de demostración y se identifican con el prefijo `DEMO`. En la aplicación pública de Railway, la cuenta visible de Ana Torres consulta una lista de seis proyectos que incluye los códigos `DEMO-CLN-01`, `DEMO-CHL-02` y `DEMO-MAL-03`. Esta captura demuestra la consulta de proyectos desde esa cuenta; por sí sola no registra la secuencia de cierre y nuevo inicio de sesión ni demuestra el aislamiento entre empresas.
+
+![Sprint 4: proyectos de demostración visibles para Ana Torres en Railway](/assets/images/chapter5/Sprint4-Projects-Ana-Torres-Railway.png)
+
+*Figura. Lista de proyectos consultada con la cuenta de Ana Torres en el frontend público. Fuente: captura del equipo.*
+
+Con la cuenta visible de Carlos Mendoza se abrió el detalle de `DEMO-CHL-02`, que muestra un tramo activo, su progresiva `PK 00+000 a 09+800` y el frente `DEMO Bacheo y sello asfáltico`. Desde allí se consultó el dashboard ambiental del mismo proyecto: estado crítico, una lectura LAeq de 83 dBA y última lectura fechada el 28/11/2026. Los otros tres indicadores aparecen `Sin datos`; esta captura demuestra la consulta y la clasificación visibles, no el acto de registrar esa medición.
+
+![Sprint 4: detalle del proyecto Chilca y su tramo](/assets/images/chapter5/Sprint4-Project-Chilca-Detail.png)
+
+*Figura. Proyecto y tramo consultados en el frontend público con la cuenta visible de Carlos Mendoza. Fuente: captura del equipo.*
+
+![Sprint 4: dashboard ambiental del proyecto Chilca](/assets/images/chapter5/Sprint4-Project-Chilca-Monitoring.png)
+
+*Figura. Monitoreo del proyecto Chilca: LAeq de 83 dBA clasificado como crítico y demás parámetros sin datos. Fuente: captura del equipo.*
+
+También se observó la pantalla `Acceso restringido` en el frontend público. La captura no identifica la cuenta, el rol ni la ruta de origen que causó la denegación, por lo que se conserva como evidencia de interfaz y no como prueba completa de 403 o de aislamiento entre empresas.
+
+![Sprint 4: pantalla de acceso restringido en Railway](/assets/images/chapter5/Sprint4-Forbidden-Railway.png)
+
+*Figura. Respuesta visual de acceso restringido; faltan el rol, la acción y el resultado HTTP para cerrar el caso negativo. Fuente: captura del equipo.*
+
+Queda pendiente contrastar cada PDF con las fuentes que muestra la aplicación y documentar los casos autorizados y denegados con cuentas y empresas identificadas. El PDF permite revisar referencias y cantidades; no es una certificación de cumplimiento ambiental.
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 <a id="5-2-4-6-services-documentation-evidence-for-sprint-review"></a>
@@ -848,7 +874,7 @@ Queda por documentar con pruebas o especificaciones verificadas los contratos 40
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 <a id="5-2-4-7-software-deployment-evidence-for-sprint-review"></a>
 
-El frontend público está disponible en [EcoRoad Web Application](https://ecoroad-frontend-production-b8da08f5.up.railway.app/iam/login?redirect=/projects) y la documentación del backend en [Scalar](https://ecoroad-back-end-production-64e7b87a.up.railway.app/scalar/#description/introduction). La disponibilidad de estas URL se evidencia con las capturas de despliegue y de Scalar; el recorrido autenticado se documentará en 5.2.4.5.
+El frontend público está disponible en [EcoRoad Web Application](https://ecoroad-frontend-production-b8da08f5.up.railway.app/iam/login?redirect=/projects) y la documentación del backend en [Scalar](https://ecoroad-back-end-production-64e7b87a.up.railway.app/scalar/#description/introduction). La disponibilidad de estas URL se evidencia con las capturas de despliegue y de Scalar; el recorrido autenticado se documenta en 5.2.4.5.
 
 Las capturas del entorno `production` de Railway muestran los servicios EcoRoad-FrontEnd, EcoRoad-Back-End y MySQL en línea. Las vistas de despliegue de frontend y backend muestran una versión activa y el mensaje `Deployment successful`. La vista de MySQL muestra las tablas de la base de datos importada, incluida `__EFMigrationsHistory`. Estas capturas acreditan el estado observado de los servicios y la presencia del esquema; la validación del recorrido funcional se documentará por separado en 5.2.4.5.
 
@@ -868,7 +894,7 @@ Las capturas del entorno `production` de Railway muestran los servicios EcoRoad-
 
 *Figura. Tablas visibles en MySQL, entre ellas el historial de migraciones de EF Core. Fuente: captura del equipo.*
 
-La base importada contenía las migraciones en una tabla cuyo nombre estaba en minúsculas. En Railway se copiaron los 11 registros a `__EFMigrationsHistory`, que el backend consulta al iniciar; después de reiniciar el servicio, el despliegue quedó activo. Falta registrar los IDs exactos de los commits desplegados y una prueba de humo del acceso público con datos persistidos. No se incluyen valores de conexión ni secretos.
+La base importada contenía las migraciones en una tabla cuyo nombre estaba en minúsculas. En Railway se copiaron los 11 registros a `__EFMigrationsHistory`, que el backend consulta al iniciar; después de reiniciar el servicio, el despliegue quedó activo. Falta registrar los IDs exactos de los commits desplegados. Las consultas autenticadas de proyectos y monitoreo observadas en la aplicación pública se presentan en 5.2.4.5. No se incluyen valores de conexión ni secretos.
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 <a id="5-2-4-8-team-collaboration-insights-during-sprint"></a>
@@ -900,7 +926,7 @@ El total de autores distintos se obtiene de las cuentas visibles en ambos reposi
 ![Sprint 4: GitHub Pulse del frontend, semana del 21 al 28 de noviembre](/assets/images/chapter5/Sprint4-Frontend-Pulse-Week.png)
 
 *Figura. Resumen semanal de actividad del repositorio frontend. Fuente: GitHub Pulse, captura del equipo.*
-Falta incorporar el acta o registro del Planning y la Review, sus asistentes, las decisiones y los revisores por tarjeta, así como los bloqueos y aprendizajes reales de la retrospectiva. La cantidad de commits no se utiliza como medida de desempeño individual. Los resultados de entrevistas y la reevaluación heurística se actualizarán en 5.3 con respuestas verificadas.
+El tablero actualizado registra diez tarjetas en Done; falta incorporar el acta o registro del Planning y la Review, sus asistentes, las decisiones y los revisores por tarjeta, así como los bloqueos y aprendizajes reales de la retrospectiva. La cantidad de commits no se utiliza como medida de desempeño individual. Los resultados de entrevistas y la reevaluación heurística se actualizarán en 5.3 con respuestas verificadas.
 
 ## 5.3. Validation Interviews
 <a id="5-3-validation-interviews"></a>
