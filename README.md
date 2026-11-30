@@ -165,6 +165,15 @@ Docente<br>
       - [5.2.3.6. Services Documentation Evidence for Sprint Review](#5-2-3-6-services-documentation-evidence-for-sprint-review)
       - [5.2.3.7. Software Deployment Evidence for Sprint Review](#5-2-3-7-software-deployment-evidence-for-sprint-review)
       - [5.2.3.8. Team Collaboration Insights during Sprint](#5-2-3-8-team-collaboration-insights-during-sprint)
+  - [5.2.4. Sprint 4](#5-2-4-sprint-4)
+      - [5.2.4.1. Sprint Planning 4](#5-2-4-1-sprint-planning-4)
+      - [5.2.4.2. Aspect Leaders and Collaborators](#5-2-4-2-aspect-leaders-and-collaborators)
+      - [5.2.4.3. Sprint Backlog 4](#5-2-4-3-sprint-backlog-4)
+      - [5.2.4.4. Development Evidence for Sprint Review](#5-2-4-4-development-evidence-for-sprint-review)
+      - [5.2.4.5. Execution Evidence for Sprint Review](#5-2-4-5-execution-evidence-for-sprint-review)
+      - [5.2.4.6. Services Documentation Evidence for Sprint Review](#5-2-4-6-services-documentation-evidence-for-sprint-review)
+      - [5.2.4.7. Software Deployment Evidence for Sprint Review](#5-2-4-7-software-deployment-evidence-for-sprint-review)
+      - [5.2.4.8. Team Collaboration Insights during Sprint](#5-2-4-8-team-collaboration-insights-during-sprint)
 - [5.3. Validation Interviews](#5-3-validation-interviews)
   - [5.3.1. Diseño de Entrevistas](#5-3-1-diseno-de-entrevistas)
   - [5.3.2. Registro de Entrevistas](#5-3-2-registro-de-entrevistas)
@@ -184,7 +193,7 @@ Docente<br>
 
 ---
 
-## [Anexos](#anexos)
+## [Anexos de TB2 — Sprint 4](#anexos)
 
 # ABET – EAC - Student Outcome 5
 
@@ -224,26 +233,16 @@ EcoRoad cuenta con una versión integrada publicada: landing en GitHub Pages y a
 - Vite. (s. f.). *Getting started*. https://vite.dev/guide/
 - Vue.js. (s. f.). *Introduction*. https://vuejs.org/guide/introduction
 
-## Anexos de AV2 y TB2
+## Anexos de TB2 — Sprint 4
 <a id="anexos"></a>
 
 | Anexo | Evidencia | Enlace |
 | :--- | :--- | :--- |
-| A1 | Tablero y estado de las 13 tareas del Sprint 3 | [Trello — Sprint 3 EcoRoad](https://trello.com/invite/b/6af96cc3b31b2f3ac6f7858d/ATTI06b3af4493183313e4c1b7fd9cdafe8cD3C2DA79/sprint-3-ecoroad) |
-| A2 | Landing Page publicada | [EcoRoad en GitHub Pages](https://aplicaciones-web-1asi0730-2620-8130.github.io/EcoRoad-LandingPage/) |
-| A3 | Aplicación web integrada | [EcoRoad en Railway — enlace vigente](https://ecoroad-frontend-production-b8da08f5.up.railway.app/iam/login) |
-| A4 | Documentación de servicios | [EcoRoad API en Scalar — enlace vigente](https://ecoroad-back-end-production-64e7b87a.up.railway.app/scalar/#description/introduction) |
-| A5 | Presentación del producto | [Video About-the-Product](https://1drv.ms/u/c/113B281D1AF386CE/IQDXJvOAgkOKTq1vVjRrzu_YAdsxD2o1nmj0KN3a8zEGrZE?e=CgGgNs) |
-| A6 | Presentación del equipo | [Video About-the-Team](https://1drv.ms/v/c/113B281D1AF386CE/IQB5KqFx_XRURaeJLGk7sAr1AX5Oh7KdfaC7RzaxM6KVjc8?e=Oswkob) |
-
-### TB2 — Sprint 4
-
-| Anexo | Evidencia | Enlace |
-| :--- | :--- | :--- |
-| B1 | Tablero actualizado: diez tarjetas en Done | [Trello — Sprint 4 EcoRoad](https://trello.com/invite/b/6b0a24e62cbadef2c6fd5dac/ATTI85db741183cb1d16c9b05b69172642ed39DD4177/sprint-4-ecoroad) · [Captura](assets/images/chapter5/Sprint4-Trello-Done.png) |
-| B2 | Recorrido público: proyectos, detalle de Chilca y monitoreo | [Frontend en Railway](https://ecoroad-frontend-production-b8da08f5.up.railway.app/iam/login) · [Evidencias en Capítulo V](docs/cap5-product-implementation-validation-and-deployment.md#5-2-4-5-execution-evidence-for-sprint-review) |
-| B3 | Documentación de los servicios y contratos de evidencia y reportes | [Scalar del backend](https://ecoroad-back-end-production-64e7b87a.up.railway.app/scalar/#description/introduction) · [Evidencias en Capítulo V](docs/cap5-product-implementation-validation-and-deployment.md#5-2-4-6-services-documentation-evidence-for-sprint-review) |
-| B4 | Frontend, backend y MySQL en Railway | [Capturas de despliegue en Capítulo V](docs/cap5-product-implementation-validation-and-deployment.md#5-2-4-7-software-deployment-evidence-for-sprint-review) |
-| B5 | Actividad de colaboradores y resumen semanal de commits | [GitHub Insights en Capítulo V](docs/cap5-product-implementation-validation-and-deployment.md#5-2-4-8-team-collaboration-insights-during-sprint) |
-| B6 | Responsabilidades y cumplimiento de los cinco integrantes | Informe de participación TB2, documento del equipo |
-
+| A1 | Tablero del Sprint 4: diez tarjetas en Done | [Trello — Sprint 4 EcoRoad](https://trello.com/invite/b/6b0a24e62cbadef2c6fd5dac/ATTI85db741183cb1d16c9b05b69172642ed39DD4177/sprint-4-ecoroad) · [Captura](assets/images/chapter5/Sprint4-Trello-Done.png) |
+| A2 | Aplicación web y recorrido por proyectos y monitoreo | [Frontend en Railway](https://ecoroad-frontend-production-b8da08f5.up.railway.app/iam/login) · [Capturas del recorrido](docs/cap5-product-implementation-validation-and-deployment.md#5-2-4-5-execution-evidence-for-sprint-review) |
+| A3 | Backend y documentación de operaciones | [Scalar de EcoRoad API](https://ecoroad-back-end-production-64e7b87a.up.railway.app/scalar/#description/introduction) · [Capturas de Scalar](docs/cap5-product-implementation-validation-and-deployment.md#5-2-4-6-services-documentation-evidence-for-sprint-review) |
+| A4 | Despliegue de frontend, backend y MySQL | [Capturas de Railway](docs/cap5-product-implementation-validation-and-deployment.md#5-2-4-7-software-deployment-evidence-for-sprint-review) |
+| A5 | Colaboración y commits del Sprint 4 | [GitHub Insights y Pulse](docs/cap5-product-implementation-validation-and-deployment.md#5-2-4-8-team-collaboration-insights-during-sprint) |
+| A6 | Landing Page actualizada | [EcoRoad en GitHub Pages](https://aplicaciones-web-1asi0730-2620-8130.github.io/EcoRoad-LandingPage/) |
+| A7 | Video de exposición de TB2 | [Exposición de EcoRoad en YouTube](https://youtu.be/Mm5JOalVZoA) |
+| A8 | Responsabilidades de los cinco integrantes | Informe de participación TB2, documento del equipo sin enlace público |
