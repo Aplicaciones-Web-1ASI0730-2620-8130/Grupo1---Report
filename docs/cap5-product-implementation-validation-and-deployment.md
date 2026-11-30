@@ -694,6 +694,240 @@ El backend concentró la mayor parte de los commits granulares: Miguel creó la 
 
 La integración reveló diferencias entre identificadores de empresa, representación de tramos, datos disponibles y rutas de operación. Las correcciones quedaron trazadas en `1ea7d7b`, `95d452b` y `4264b4c`. El aprendizaje técnico observable fue que la ejecución local o con Fake API no garantizaba el comportamiento en producción: hubo que verificar persistencia MySQL, contratos HTTP reales y redirecciones entre la Landing Page y la aplicación. Los acuerdos de retrospectiva del equipo permanecen pendientes de su acta.
 
+### 5.2.4. Sprint 4
+<a id="5-2-4-sprint-4"></a>
+
+El Sprint 4 se planifica como una iteración de **corrección, seguridad y validación integral** de la versión conectada a ASP.NET Core y MySQL. El Sprint 3 dejó operativos los módulos principales y los despliegues; por ello, el trabajo siguiente se concentra en cerrar brechas comprobables del recorrido y en verificar los escenarios de aceptación de las historias existentes. Esta sección es un plan inicial y no registra tareas futuras como completadas.
+
+#### 5.2.4.1. Sprint Planning 4
+<a id="5-2-4-1-sprint-planning-4"></a>
+
+| Campo | Detalle |
+|:---|:---|
+| Sprint # | Sprint 4 |
+| Sprint Planning Background | Autoevaluación del Sprint 3 a partir del código integrado de frontend y backend, los registros de validación de 5.3 y la evaluación heurística preliminar. No se dispone todavía de correcciones del docente. |
+| Date / Time / Location | Por acordar con el equipo; registrar fecha, hora y medio cuando se realice la reunión. |
+| Prepared By | Pancorbo Amorós, Italo Raul, como propuesta inicial de coordinación; confirmar en el acta. |
+| Attendees | Por registrar en el acta. Se propone convocar a los cinco integrantes del Sprint 3. |
+| Sprint 3 Review Summary | Se integraron la aplicación web, servicios ASP.NET Core y MySQL; se publicaron frontend y backend en Railway, la landing en GitHub Pages y la referencia OpenAPI/Scalar. El tablero del Sprint 3 muestra 13 tarjetas en Done. Esto no equivale a validar todos los escenarios de aceptación. |
+| Sprint 3 Retrospective Summary | **Autoevaluación preliminar, no acta de retrospectiva:** faltan pruebas documentadas de autorización y aislamiento entre empresas, adjuntos de evidencia con el backend real, trazabilidad completa de alertas e incidencias y contenido detallado del PDF. En 5.3 también quedan respuestas de entrevistas y conclusiones por contrastar. |
+| Sprint Goal & User Stories | Mejorar el acceso seguro a datos por empresa y permiso, cerrar la trazabilidad alerta–incidencia, completar la evidencia de campo y comprobar que el reporte presenta datos verificables por proyecto y periodo. Historias a mejorar: US16, US17, US18, US21, US22, US24, US25, US26, US30, US36, US41, US43, US45, US53 y US54. |
+| Criterio de revisión | Demostrar con una cuenta de prueba el recorrido: acceso → proyecto/tramo → punto y lectura → alerta → incidencia/acción/evidencia → reporte. Repetirlo después de cerrar y abrir sesión; probar también un usuario sin permiso y otra empresa. Registrar resultados y limitaciones. |
+| Sprint 4 Velocity / Sum of Story Points | Por estimar en el Planning. No se infiere velocidad a partir de los commits ni se suman de nuevo los puntos de historias parcialmente implementadas. |
+
+**Alcance y prioridades.** La prioridad alta es impedir acceso indebido a datos y acciones de otra empresa: la revisión local del backend identificó controladores operativos que no declaran autorización y una consulta de proyectos sin filtro de empresa. Antes de cambiar contratos se debe verificar el comportamiento de la versión desplegada y coordinar el envío de credenciales desde el frontend. Después se abordarán el vínculo bidireccional entre alertas e incidencias, la ayuda de PK, los archivos de evidencia y la revisión del PDF. Los ajustes locales de navegación alerta–incidencia y ayuda de PK del frontend quedan **por integrar, probar y desplegar**; no se cuentan como entregados en este informe.
+
+**Definición de terminado propuesta.** Cada tarjeta deberá enlazar historia y criterio de aceptación, incluir responsable y revisor, tener cambio integrado en la rama acordada, superar las comprobaciones pertinentes, aportar una captura o resultado reproducible del flujo real y registrar cualquier restricción. La demostración final debe usar datos de prueba y distinguir claramente funciones reales de las que sigan simuladas.
+
+#### 5.2.4.2. Aspect Leaders and Collaborators
+<a id="5-2-4-2-aspect-leaders-and-collaborators"></a>
+
+La siguiente distribución **se propone para el Planning** según los contextos trabajados en Sprint 3. No representa una asignación aceptada ni una medición de aportes futuros. Cada responsable deberá acordar un segundo integrante para revisión e integración.
+
+| Integrante | Aspecto principal propuesto | Colaboración necesaria |
+|:---|:---|:---|
+| Roman Lopez, Miguel Angel Junior | Autenticación, autorización y permisos en la API (US25, US26, US41). | Coordinar con frontend y otros controladores el contrato de identidad y respuestas 401/403. |
+| Guillen Chavez, Eduardo Martín | Contratos y persistencia de proyectos e incidencias, con aislamiento por empresa y evidencia de campo (US22, US36, US43). | Revisar las integraciones entre contextos y el esquema de almacenamiento de adjuntos. |
+| Salcedo Muñoz, Andy Alfredo Hipolito | Alertas, criterios de riesgo y vínculo con incidencias (US16, US17, US18, US45). | Revisar junto al frontend la selección de la alerta correcta y el significado de los estados. |
+| Taza Curay, Eduardo Miguel | Consolidación del reporte y documento PDF (US24, US53, US54). | Contrastar las fuentes de mediciones, alertas, incidencias y evidencias con los equipos de backend. |
+| Pancorbo Amorós, Italo Raul | Recorrido y estados de la aplicación web, navegación, ayuda de PK e integración final (US16, US18, US30, US43). | Coordinar las pruebas de extremo a extremo y el despliegue de frontend y landing. |
+
+#### 5.2.4.3. Sprint Backlog 4
+<a id="5-2-4-3-sprint-backlog-4"></a>
+
+Las filas T4-01 a T4-06 agrupan las historias por objetivo técnico en este informe. En la captura actualizada del tablero de Trello, las diez tarjetas visibles por el contador están en `Done`, mientras `To do`, `In Process` y `To Review` muestran cero. Ese estado registra el cierre del tablero; no sustituye la verificación de todos los criterios de aceptación. Las horas de las tarjetas que no se leen en la captura y los Story Points no se infieren.
+
+| Story Id | Story Title | Task Id | Task Title | Task Description / acceptance check | Estimation (Hours) | Assigned To (propuesto) | Status |
+|:---|:---|:---|:---|:---|:---|:---|:---|
+| US25 / US26 / US41 | Colaboradores, permisos y JWT | T4-01 | Proteger operaciones y aislar empresas | Revisar los controladores operativos, exigir identidad y permiso donde corresponda y derivar la empresa de la sesión. Verificar 401 sin sesión, 403 sin permiso y ausencia de datos de otra empresa. | Por estimar | Roman Lopez, Miguel Angel Junior | Tablero: 10 Done; agrupación T4 no individualizada |
+| US22 / US36 / US43 | Evidencia de campo, trazabilidad y proyectos vía API | T4-02 | Persistencia y contratos de evidencia y proyectos | Validar el alcance por empresa de proyectos y tramos; definir y completar la recepción o almacenamiento de adjuntos de evidencia en el backend real, con límites de tipo/tamaño y asociación a una incidencia. | Por estimar | Guillen Chavez, Eduardo Martín | Tablero: 10 Done; agrupación T4 no individualizada |
+| US16 / US17 / US18 / US45 | Consulta y evaluación de alertas e incidencias | T4-03 | Trazabilidad de alerta a incidencia | Verificar que el valor, umbral, riesgo y hora se interpretan de forma consistente; abrir la incidencia desde la alerta y volver a la alerta específica. Distinguir el estado del expediente del nivel de riesgo. | Por estimar | Salcedo Muñoz, Andy Alfredo Hipolito | Tablero: 10 Done; agrupación T4 no individualizada |
+| US24 / US53 / US54 | Reporte ambiental y exportación PDF | T4-04 | Reporte con fuentes rastreables | Contrastar el PDF generado con los datos del periodo; identificar proyecto, tramo, fechas, mediciones, incidencias y evidencias disponibles. Mostrar claramente las fuentes ausentes y mantener la advertencia de que no certifica cumplimiento. | Por estimar | Taza Curay, Eduardo Miguel | Tablero: 10 Done; agrupación T4 no individualizada |
+| US16 / US18 / US30 / US43 | Flujo de proyectos, tramos y alertas | T4-05 | Integración y claridad del frontend | Integrar y comprobar el enlace bidireccional alerta–incidencia y la explicación de PK; revisar errores, estados vacíos y navegación del recorrido completo con la API real. | Por estimar | Pancorbo Amorós, Italo Raul | Tablero: 10 Done; agrupación T4 no individualizada |
+| US21 / US22 / US24 / US26 | Cierre con evidencia, reportes y permisos | T4-06 | Validación integral y regresión | Ejecutar casos positivos y negativos con dos empresas y dos roles, cerrar y reabrir sesión, comprobar persistencia y registrar resultado, captura y defecto de cada paso. | Por estimar | Equipo completo; revisor por tarjeta | Tablero: 10 Done; agrupación T4 no individualizada |
+
+**Dependencias para ordenar el tablero.** T4-01 y el alcance por empresa de T4-02 preceden a la prueba integral de permisos. El contrato de adjuntos de T4-02 precede a la integración de evidencia en el frontend y a la verificación del PDF de T4-04. T4-03 y T4-05 deben acordar los parámetros de navegación. T4-06 es la revisión conjunta, no un sustituto de las pruebas de cada tarjeta. La captura permite comprobar los contadores de columnas y leer algunas tarjetas, pero no todas las diez ni su correspondencia exacta con cada agrupación T4.
+
+[Tablero de Trello: Sprint 4 - EcoRoad](https://trello.com/invite/b/6b0a24e62cbadef2c6fd5dac/ATTI85db741183cb1d16c9b05b69172642ed39DD4177/sprint-4-ecoroad)
+
+![Sprint 4: tablero de Trello con diez tarjetas en Done](/assets/images/chapter5/Sprint4-Trello-Done.png)
+
+*Figura. Estado del tablero al cierre observado: diez tarjetas en Done y cero en las otras columnas. Fuente: captura del equipo.*
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+<a id="5-2-4-4-development-evidence-for-sprint-review"></a>
+
+El 27 y 28/11/2026 se registraron cambios del Sprint 4 en las ramas indicadas, con los IDs y fechas de commit confirmados en los repositorios cuando están disponibles. Las filas marcadas como Pendiente corresponden a cambios aún sin ID confirmado. Esta tabla documenta evidencia de desarrollo; no acredita por sí sola despliegue ni validación integral.
+
+Cada fila de la tabla se vincula con la tarea T4 del backlog que corresponde a la historia indicada en el mensaje del commit. El autor se contrastó con el historial local de Git cuando el ID estaba disponible; la fila sin ID conserva autor por confirmar. La vinculación con T4 organiza la evidencia de desarrollo y no convierte la tarea completa en un único commit.
+
+| Repository | Branch | Commit Id | Task Id | Autor (GitHub) | Commit Message (proposed) | Commit Message Body / Change | Change Date | Committed on (Date) |
+|:---|:---|:---|:---|:---|:---|:---|:---|:---|
+| EcoRoad-Back-End | `develop` | `0506563` | T4-01 | `MiguelRomn` | `fix(iam): report expired invitations accurately for US25` | Presenta el estado vencido en el recurso de invitación cuando supera su plazo, sin alterar el registro persistido. Compilación .NET pendiente de ejecutar en este entorno. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `0db43fc` | T4-01 | `MiguelRomn` | `feat(iam): clarify collaborator invitations and roles for US25` | Muestra permisos del rol antes de invitar, mantiene accesible el enlace para compartir y explica las invitaciones vencidas. Lint, 46 pruebas y compilación ejecutados correctamente. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-Back-End | `develop` | `094df38` | T4-01 | `MiguelRomn` | `fix(auth): enforce project permissions and company scope for US26` | Exige sesión para proyectos, permiso de consulta o gestión según la operación, limita resultados y tramos a la empresa autenticada y deriva de la sesión la empresa al crear proyectos. Restringe la lectura del directorio IAM al permiso de gestión. Compilación .NET pendiente en este entorno. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | Pendiente | T4-01 | Por confirmar | `fix(auth): send project session and gate project management for US26` | Envía el token Bearer en solicitudes de proyectos, interpreta el nuevo permiso de gestión y restringe el acceso y la navegación hacia la creación de proyectos. Lint, 46 pruebas y compilación ejecutados correctamente. | 2026-11-27 | Pendiente |
+| EcoRoad-Back-End | `develop` | `5e81ed5` | T4-01 | `MiguelRomn` | `feat(iam): include permissions and audience in session JWT for US41` | Incluye audiencia y claims de permisos en el JWT firmado; valida firma, emisor, audiencia, vencimiento e identidad de empresa. Los permisos efectivos se siguen consultando en la base de datos para reflejar cambios o revocaciones. Compilación .NET pendiente en este entorno. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `a2fcf63` | T4-01 | `MiguelRomn` | `fix(iam): discard expired session JWT before API requests for US41` | Descarta localmente JWT vencidos o mal formados antes de restaurar la sesión; el servidor conserva la validación de firma y autorización. Lint, 47 pruebas y compilación ejecutados correctamente. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-Back-End | `develop` | `7bc3985` | T4-02 | `Eduardox30-wq` | `feat(incidents): persist and secure field evidence attachments for US22` | Guarda PNG, JPEG o PDF de hasta 2 MB junto con la evidencia y su hash SHA-256 en MySQL; restringe la carga, consulta y descarga a usuarios autorizados de la empresa del incidente. Migración preparada; compilación y prueba con MySQL pendientes en este entorno. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `1ed6c43` | T4-02 | `Eduardox30-wq` | `feat(incidents): upload and download field evidence for US22` | Permite adjuntar archivos en el flujo real, recuperarlos con sesión y conserva la URL externa de evidencias anteriores. Prueba del flujo real, lint y compilación ejecutados correctamente. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-Back-End | `develop` | `c719455` | T4-02 | `Eduardox30-wq` | `feat(incidents): record incident comments with author and date for US36` | Agrega comentarios a la incidencia abierta, asignada o atendida, con autor de la sesión y fecha UTC; comprueba permiso y empresa antes de guardar. Migración preparada; compilación y prueba con MySQL pendientes. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `a745235` | T4-02 | `Eduardox30-wq` | `feat(incidents): show and add incident comments for US36` | Muestra el historial de comentarios y permite registrar observaciones desde el detalle del incidente en el modo real. Lint, 48 pruebas y compilación ejecutados correctamente. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-Back-End | `develop` | `509ede7` | T4-02 | `Eduardox30-wq` | `feat(projects): complete project and work front endpoints for US43` | Completa PUT y DELETE de proyectos y POST, PUT y DELETE de frentes de trabajo. Reutiliza el permiso de gestión y el aislamiento por empresa; impide eliminar proyectos que aún contienen tramos. Compilación .NET y prueba integrada pendientes. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `3b83761` | T4-03 | `Andy777sdw` | `fix(alerts): show work front and sensor provenance gap for US16` | Muestra el frente asociado a la alerta en el detalle y advierte que el sensor no está registrado en la alerta real. La trazabilidad del sensor sigue pendiente en la API; no se atribuye un dispositivo por inferencia. Prueba focalizada y lint correctos. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `13c047f` | T4-03 | `Andy777sdw` | `feat(alerts): notify site directors of active critical alerts for US17` | Muestra al director de obra un aviso interno para una alerta crítica activa de su empresa y enlaza al detalle. Consulta cada 30 segundos mientras la aplicación está abierta; no implementa correo ni notificación fuera de la sesión. Lint, 48 pruebas y compilación correctos. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `734a6d3` | T4-03 | `Andy777sdw` | `fix(incidents): focus linked incident from alert for US18` | Al llegar desde una alerta, selecciona su incidencia aunque la alerta ya no esté activa y limpia los filtros que ocultaban el expediente. Si aún no existe incidencia y la alerta está activa, conserva la apertura manual. La generación automática del escenario original sigue pendiente. Lint, 48 pruebas y compilación correctos. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `4758e34` | T4-03 | `Andy777sdw` | `fix(monitoring): clarify critical alert threshold for US45` | Aclara que el nivel crítico se calcula sumando el límite y el incremento configurado; muestra el valor crítico resultante antes de guardar la regla. La API ya clasifica automáticamente las mediciones al registrarlas; la evaluación de una alerta por frente sigue siendo una acción independiente. Lint, 48 pruebas y compilación correctos. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-Back-End | `develop` | `067a1ea` | T4-04 | `Edutaza10` | `fix(reports): list source references in environmental PDF for US24` | El PDF muestra hasta tres IDs por cada tipo de fuente junto con el total y señala cuando hay más referencias almacenadas. Aclara que el periodo y el detalle de cada fuente no se guardan en el reporte y que el documento no certifica cumplimiento. Compilación .NET pendiente en este entorno. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-Back-End | `develop` | `cee2dd3` | T4-04 | `Edutaza10` | `feat(reports): structure audit PDF sections for US53` | Organiza el PDF en identificación, inventario de fuentes e integridad/limitaciones; señala fuentes no proporcionadas y aclara que no almacena periodo, detalle ni frentes. No certifica cumplimiento. `git diff --check` correcto; compilación .NET no disponible en este entorno. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-Back-End | `develop` | `3860cd8` | T4-04 | `Edutaza10` | `fix(reports): require report permission for PDF export in US54` | Exige sesión válida y permiso `GenerateReports` al descargar el PDF generado; mantiene 404 para ID inexistente y 400 para reporte aún no generado. Compilación .NET no disponible en este entorno. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `c31e9a9` | T4-04 | `Edutaza10` | `fix(reports): send session token for PDF export in US54` | Envía el token Bearer en las solicitudes al backend de reportes, incluida la descarga del PDF. Prueba de autorización de la descarga, 48 pruebas, lint y compilación correctos. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `a0e2fd4` | T4-05 | `pancorboitalo-design` | `fix(alerts): clarify unavailable linked alerts for US16` | En el modo real, distingue una alerta enlazada que no aparece entre las activas y evita presentar un estado vacío cuando falla la consulta. La API sigue sin ofrecer historial de alertas atendidas. Lint, 48 pruebas y compilación correctos. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `860ef85` | T4-05 | `pancorboitalo-design` | `fix(incidents): explain unavailable alert links for US18` | Al navegar desde una alerta, selecciona el expediente existente y sincroniza su responsable; si no existe incidencia ni alerta activa, explica por qué no se puede abrir una nueva. También aclara la falta de permiso para registrar. La creación automática de incidencias sigue pendiente. Lint, 48 pruebas y compilación correctos. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `2af6b32` | T4-05 | `pancorboitalo-design` | `docs(projects): clarify kilometer post entry for US30` | Aclara en alta y edición de tramos que PK es la progresiva desde el inicio del corredor, que 08+500 equivale a 8 km y 500 m y que se escribe sin el prefijo PK. Vincula la ayuda a ambos campos para lectores de pantalla. Lint, 48 pruebas y compilación correctos. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `8eccbb8` | T4-05 | `pancorboitalo-design` | `feat(projects): add work fronts from project detail for US43` | Integra el POST de frentes del backend en el detalle del tramo para usuarios con `manage_projects`; actualiza la lista visible tras registrar el frente. Edición y eliminación de frentes desde la UI siguen pendientes. Lint, 49 pruebas y compilación correctos. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `5b57a2d` | T4-06 | `Andy777sdw` | `fix(incidents): show resolution and closure audit dates for US21` | El expediente real muestra fecha de atención, fecha de cierre formal y autor del cierre devueltos por la API; distingue la apertura de la incidencia de la detección de la alerta. Prueba de contrato con recarga simulada, 49 pruebas, lint y compilación correctos. Falta validación con backend real, MySQL, dos empresas y dos roles. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `d6bb510` | T4-06 | `Andy777sdw` | `fix(incidents): clarify evidence upload and download errors for US22` | Rechaza archivos vacíos antes de subirlos y muestra el mensaje de la API cuando la descarga devuelve 403 o 404. Prueba local con respuestas simuladas; 50 pruebas, lint y compilación correctos. Falta verificar con MySQL, dos empresas, dos roles y reinicio de sesión. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `bdcb5e5` | T4-06 | `Andy777sdw` | `fix(reports): show stored source totals and period gap for US24` | Al reabrir un reporte, muestra ID del proyecto/sujeto y cantidades de referencias almacenadas por tipo; aclara que el periodo, detalle y frentes no se guardan ni permiten acreditar el corte consultado. Lint, 50 pruebas y compilación correctos. Falta contrastar el PDF con datos reales del periodo y dos empresas. El historial de `develop` no registra un commit separado con este mensaje; los cambios de `real-report-workspace.vue` figuran dentro de `bdcb5e5`, cuyo mensaje solo menciona US26. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `bdcb5e5` | T4-06 | `Andy777sdw` | `fix(auth): hide project mutations without management permission for US26` | Oculta alta, edición y eliminación de tramos y alta de frentes en el detalle real cuando falta `manage_projects`; mantiene la consulta. Prueba local del cliente con respuestas simuladas 401, 403 y 404 al cambiar de sesión; 51 pruebas, lint y compilación correctos. Falta prueba integrada con dos empresas, roles y reinicio de sesión. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-FrontEnd | `develop` | `c47b4b7` | T4-05 | `pancorboitalo-design` | `fix(frontend): improve links and descriptions` | Ajusta enlaces y descripciones del frontend; se registra como apoyo a la integración y claridad del recorrido, sin atribuirle una US adicional. | 2026-11-27 | 2026-11-27 |
+| EcoRoad-Back-End | `main` | `b2f9771` | T4-02 | `Andy777sdw` | `fix(incidents): migrate comments without a TEXT default` | Corrige la migración de comentarios de incidencias para MySQL durante el despliegue. | 2026-11-28 | 2026-11-28 |
+| EcoRoad-Back-End | `main` | `cf5ecc5` | T4-06 | `Andy777sdw` | `fix(api): restore OpenAPI generation for evidence upload` | Restaura la generación del documento OpenAPI para la operación de carga de evidencias. | 2026-11-28 | 2026-11-28 |
+| EcoRoad-Back-End | `main` | `f0522ac` | T4-06 | `Andy777sdw` | `fix(commercial): seed active subscription for demo users` | Corrige la suscripción activa de las cuentas de demostración durante la puesta en marcha. | 2026-11-28 | 2026-11-28 |
+| EcoRoad-Back-End | `main` | `a82e69e` | T4-06 | `Andy777sdw` | `fix(iam): restore project permission for existing demo admin.` | Restablece el permiso de proyectos del administrador de demostración existente. | 2026-11-28 | 2026-11-28 |
+
+Los IDs anteriores se contrastaron con el historial local de Git para el 27 y 28/11/2026; el ajuste de frontend de US24 para T4-06 se localizó dentro del commit `bdcb5e5` de `Andy777sdw`, mientras que el commit inicial de frontend de US26 para T4-01 sigue pendiente de identificar y se completará cuando el equipo lo confirme. El cambio del informe no demuestra por sí mismo que la versión esté desplegada. Al desplegar el cambio de US41, los JWT anteriores sin audiencia dejarán de ser válidos y los usuarios tendrán que iniciar sesión de nuevo. **El cierre de la tarjeta en Trello no acredita toda la regresión de US26 y T4-01**: falta documentar pruebas con dos empresas y roles distintos y revisar la autorización de los demás controladores operativos. Según la regla funcional indicada por el equipo, solo el rol manager crea proyectos; los demás roles pueden consultarlos y aportar información dentro de los permisos concedidos. La captura de acceso restringido documenta la interfaz de denegación, pero no el rol ni la operación que la produjo.
+
+**Evidencia adicional: Landing Page y datos de demostración.** Además de las tareas T4, el 29/11/2026 se integraron cambios transversales para conectar la Landing Page con la aplicación y para poblar la base de datos con proyectos de demostración. No corresponden a una tarea T4 del backlog.
+
+| Repository | Branch | Commit Id | Task Id | Autor (GitHub) | Commit Message | Change | Committed on (Date) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| EcoRoad-LandingPage | `main` | `18a7240` | Transversal | `MiguelRomn` | `fix(landing): build sign-in and register links from the app base URL` | Evita que los enlaces de inicio de sesión y registro dupliquen la ruta `/iam/login` al construirlos desde la URL base de la aplicación. | 2026-11-29 |
+| EcoRoad-LandingPage | `main` | `cba7664` | Transversal | `MiguelRomn` | `fix(landing): align product claims with the web application` | Reemplaza cifras y funciones que la aplicación no ofrece por descripciones coherentes con sus módulos. | 2026-11-29 |
+| EcoRoad-LandingPage | `main` | `dbca50d` | Transversal | `MiguelRomn` | `feat(landing): route each target segment to the web application` | Agrega botones por segmento que abren el registro con `?segment=`. | 2026-11-29 |
+| EcoRoad-LandingPage | `main` | `2cff75c` | Transversal | `MiguelRomn` | `feat(i18n): translate the whole landing page to Spanish` | El selector de idioma traduce todos los textos con un diccionario. | 2026-11-29 |
+| EcoRoad-LandingPage | `main` | `96d88e3` | Transversal | `MiguelRomn` | `feat(landing): add page metadata and team member names` | Agrega metadatos de la página y los nombres de los integrantes. | 2026-11-29 |
+| EcoRoad-LandingPage | `main` | `f9d42cb` | Transversal | `MiguelRomn` | `feat(landing): preselect the chosen plan in the registration form` | Los botones de plan abren el registro con `?plan=`. | 2026-11-29 |
+| EcoRoad-FrontEnd | `develop` | `5eedc2b` | Transversal | `MiguelRomn` | `chore(scripts): add demo data seeding script for the real API` | Agrega `scripts/seed-demo-data.mjs`, que registra proyectos de demostración por la API real. | 2026-11-29 |
+| EcoRoad-FrontEnd | `develop` | `6698f0f` | Transversal | `MiguelRomn` | `feat(commercial): prefill company type and plan from landing links` | El formulario de registro lee `segment` y `plan` y preselecciona tipo de empresa y plan. | 2026-11-29 |
+
+Los commits se integraron mediante los Pull Requests #1 de EcoRoad-LandingPage y #18 de EcoRoad-FrontEnd. Los cambios de la Landing Page dependen de que GitHub Pages publique `main`; esta tabla no acredita por sí sola la publicación.
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+<a id="5-2-4-5-execution-evidence-for-sprint-review"></a>
+
+El recorrido de Sprint Review usa datos de demostración en la aplicación pública de Railway. Las capturas siguientes acreditan consulta de proyectos y tramos, visualización del monitoreo y una interfaz de acceso restringido. Siguen pendientes resultados identificados de acceso autorizado y denegado, alta de evidencia desde la interfaz, transición de incidencia y cotejo entre fuentes del periodo y PDF.
+
+**Carga de datos de demostración (29/11/2026).** El script `scripts/seed-demo-data.mjs` se ejecutó con la cuenta de demostración del rol CompanyAdmin de la empresa `demo-company` contra el backend desplegado en Railway. Siguió el orden recomendado del enunciado: proyecto, tramos con PK, puntos de monitoreo, sensores asignados, calibrados y activados, mediciones manuales, alerta, incidencia con responsable, acción correctiva al 60 %, evidencia en PDF verificada por descarga y reporte PDF.
+
+| Código | Proyecto de demostración | Tramos | Mediciones | Alerta | Incidencia | Reporte |
+| --- | --- | --- | --- | --- | --- | --- |
+| `DEMO-CLN-01` | Carretera Cañete - Lunahuaná | 2 | 8 | Critical, PM10 = 212 µg/m³ | Asignada, acción al 60 %, evidencia descargable, cerrada | 8 mediciones referenciadas |
+| `DEMO-CHL-02` | Mantenimiento Evitamiento Chilca | 1 | 4 | Warning, LAeq = 81 dB(A) | Asignada, acción al 60 %, evidencia descargable | 4 mediciones referenciadas |
+| `DEMO-MAL-03` | Rehabilitación accesos Puente Mala | 2 | 4 | Critical, pH = 9,3 | Asignada, acción al 60 %, evidencia descargable | 4 mediciones referenciadas |
+
+Los datos son de demostración y se identifican con el prefijo `DEMO`. En la aplicación pública de Railway, la cuenta visible de Ana Torres consulta una lista de seis proyectos que incluye los códigos `DEMO-CLN-01`, `DEMO-CHL-02` y `DEMO-MAL-03`. Esta captura demuestra la consulta de proyectos desde esa cuenta; por sí sola no registra la secuencia de cierre y nuevo inicio de sesión ni demuestra el aislamiento entre empresas.
+
+![Sprint 4: proyectos de demostración visibles para Ana Torres en Railway](/assets/images/chapter5/Sprint4-Projects-Ana-Torres-Railway.png)
+
+*Figura. Lista de proyectos consultada con la cuenta de Ana Torres en el frontend público. Fuente: captura del equipo.*
+
+Con la cuenta visible de Carlos Mendoza se abrió el detalle de `DEMO-CHL-02`, que muestra un tramo activo, su progresiva `PK 00+000 a 09+800` y el frente `DEMO Bacheo y sello asfáltico`. Desde allí se consultó el dashboard ambiental del mismo proyecto: estado crítico, una lectura LAeq de 83 dBA y última lectura fechada el 28/11/2026. Los otros tres indicadores aparecen `Sin datos`; esta captura demuestra la consulta y la clasificación visibles, no el acto de registrar esa medición.
+
+![Sprint 4: detalle del proyecto Chilca y su tramo](/assets/images/chapter5/Sprint4-Project-Chilca-Detail.png)
+
+*Figura. Proyecto y tramo consultados en el frontend público con la cuenta visible de Carlos Mendoza. Fuente: captura del equipo.*
+
+![Sprint 4: dashboard ambiental del proyecto Chilca](/assets/images/chapter5/Sprint4-Project-Chilca-Monitoring.png)
+
+*Figura. Monitoreo del proyecto Chilca: LAeq de 83 dBA clasificado como crítico y demás parámetros sin datos. Fuente: captura del equipo.*
+
+También se observó la pantalla `Acceso restringido` en el frontend público. La captura no identifica la cuenta, el rol ni la ruta de origen que causó la denegación, por lo que se conserva como evidencia de interfaz y no como prueba completa de 403 o de aislamiento entre empresas.
+
+![Sprint 4: pantalla de acceso restringido en Railway](/assets/images/chapter5/Sprint4-Forbidden-Railway.png)
+
+*Figura. Respuesta visual de acceso restringido; faltan el rol, la acción y el resultado HTTP para cerrar el caso negativo. Fuente: captura del equipo.*
+
+Queda pendiente contrastar cada PDF con las fuentes que muestra la aplicación y documentar los casos autorizados y denegados con cuentas y empresas identificadas. El PDF permite revisar referencias y cantidades; no es una certificación de cumplimiento ambiental.
+
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+<a id="5-2-4-6-services-documentation-evidence-for-sprint-review"></a>
+
+La referencia pública [EcoRoad API en Scalar](https://ecoroad-back-end-production-64e7b87a.up.railway.app/scalar/#description/introduction) muestra el documento OpenAPI 3.0.4 y el catálogo de módulos publicados, entre ellos Projects, FieldEvidences, Incidents y ComplianceReports. La captura acredita la disponibilidad de la referencia en el dominio de Railway; no demuestra por sí sola la ejecución correcta de cada operación.
+
+![Sprint 4: referencia pública de EcoRoad API en Scalar](/assets/images/chapter5/Sprint4-Scalar-Public-Overview.png)
+
+*Figura. Vista general de Scalar con la URL pública del backend y los módulos documentados. Fuente: captura del equipo.*
+
+La operación `POST /api/incidents/{incidentId}/evidence/upload` documenta la carga `multipart/form-data`, con `incidentId`, notas y archivo; la vista de Scalar indica PNG, JPEG o PDF. La operación `GET /api/compliance-reports/{reportId}/document` documenta la ruta de descarga del reporte y el parámetro obligatorio `reportId`.
+
+![Sprint 4: operación de carga de evidencia en Scalar](/assets/images/chapter5/Sprint4-Scalar-Evidence-Upload.png)
+
+*Figura. Contrato publicado para adjuntar evidencia de campo. La vista muestra campos y tipo de solicitud, no una carga ejecutada. Fuente: captura del equipo.*
+
+![Sprint 4: operación de descarga de reporte en Scalar](/assets/images/chapter5/Sprint4-Scalar-Report-Download.png)
+
+*Figura. Contrato publicado para descargar el documento de un reporte. La respuesta 200 visible no acredita una descarga realizada. Fuente: captura del equipo.*
+
+Queda por documentar con pruebas o especificaciones verificadas los contratos 401/403, el filtrado por empresa y los límites de adjuntos. En la captura de descarga, Scalar solo muestra la respuesta 200; no se infieren otros códigos ni un esquema de PDF a partir de ella.
+
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+<a id="5-2-4-7-software-deployment-evidence-for-sprint-review"></a>
+
+El frontend público está disponible en [EcoRoad Web Application](https://ecoroad-frontend-production-b8da08f5.up.railway.app/iam/login?redirect=/projects) y la documentación del backend en [Scalar](https://ecoroad-back-end-production-64e7b87a.up.railway.app/scalar/#description/introduction). La disponibilidad de estas URL se evidencia con las capturas de despliegue y de Scalar; el recorrido autenticado se documenta en 5.2.4.5.
+
+Las capturas del entorno `production` de Railway muestran los servicios EcoRoad-FrontEnd, EcoRoad-Back-End y MySQL en línea. Las vistas de despliegue de frontend y backend muestran una versión activa y el mensaje `Deployment successful`. La vista de MySQL muestra las tablas de la base de datos importada, incluida `__EFMigrationsHistory`. Estas capturas acreditan el estado observado de los servicios y la presencia del esquema; la validación del recorrido funcional se documentará por separado en 5.2.4.5.
+
+![Sprint 4: servicios frontend, backend y MySQL en línea en Railway](/assets/images/chapter5/Sprint4-Railway-Services.jpg)
+
+*Figura. Servicios de EcoRoad en el entorno production de Railway. Fuente: captura del equipo.*
+
+![Sprint 4: despliegue activo y exitoso del frontend en Railway](/assets/images/chapter5/Sprint4-Frontend-Deployment.jpg)
+
+*Figura. Despliegue del frontend marcado como Active y Deployment successful. Fuente: captura del equipo.*
+
+![Sprint 4: despliegue activo y exitoso del backend en Railway](/assets/images/chapter5/Sprint4-Backend-Deployment.jpg)
+
+*Figura. Despliegue del backend marcado como Active y Deployment successful. Fuente: captura del equipo.*
+
+![Sprint 4: tablas visibles en el servicio MySQL de Railway](/assets/images/chapter5/Sprint4-Railway-MySQL-Tables.png)
+
+*Figura. Tablas visibles en MySQL, entre ellas el historial de migraciones de EF Core. Fuente: captura del equipo.*
+
+La base importada contenía las migraciones en una tabla cuyo nombre estaba en minúsculas. En Railway se copiaron los 11 registros a `__EFMigrationsHistory`, que el backend consulta al iniciar; después de reiniciar el servicio, el despliegue quedó activo. Falta registrar los IDs exactos de los commits desplegados. Las consultas autenticadas de proyectos y monitoreo observadas en la aplicación pública se presentan en 5.2.4.5. No se incluyen valores de conexión ni secretos.
+
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+<a id="5-2-4-8-team-collaboration-insights-during-sprint"></a>
+
+Las vistas de GitHub Insights → Contributors de [EcoRoad-Back-End](https://github.com/Aplicaciones-Web-1ASI0730-2620-8130/EcoRoad-Back-End/graphs/contributors) y [EcoRoad-FrontEnd](https://github.com/Aplicaciones-Web-1ASI0730-2620-8130/EcoRoad-FrontEnd/graphs/contributors) muestran actividad de cinco cuentas en cada repositorio. En ambas capturas el filtro es `Last month`, con contribuciones por commits en `main` y exclusión de commits de merge; por ello, sus totales no se atribuyen íntegramente al Sprint 4. La evidencia de cambios específicos de esta iteración se detalla por commit en 5.2.4.4.
+
+![Sprint 4: colaboradores visibles en GitHub Insights del backend](/assets/images/chapter5/Sprint4-Backend-Contributors.png)
+
+*Figura. Actividad de colaboradores del backend durante el periodo «Last month» mostrado por GitHub. Fuente: GitHub Insights, captura del equipo.*
+
+![Sprint 4: colaboradores visibles en GitHub Insights del frontend](/assets/images/chapter5/Sprint4-Frontend-Contributors.png)
+
+*Figura. Actividad de colaboradores del frontend durante el periodo «Last month» mostrado por GitHub. Fuente: GitHub Insights, captura del equipo.*
+
+Para la semana **21–28 de noviembre de 2026**, GitHub Pulse muestra **13 commits en `main` de cuatro autores** en el backend y **17 commits en `main` de cinco autores** en el frontend, excluidos los merges. En ambas vistas se observan cero pull requests fusionados durante ese intervalo. Estos datos corresponden al filtro `Period: 1 week`; no sustituyen el cotejo de cada commit con su tarea.
+
+| Repositorio | Autores en Pulse | Commits en `main` (sin merges) | Commits en todas las ramas (sin merges) |
+|:---|---:|---:|---:|
+| EcoRoad-Back-End | 4 | 13 | 14 |
+| EcoRoad-FrontEnd | 5 | 17 | 17 |
+| **Total entre repositorios** | **5 cuentas distintas** | **30** | **31** |
+
+El total de autores distintos se obtiene de las cuentas visibles en ambos repositorios, sin sumar dos veces a una misma persona. Los 30 commits en `main` son la suma de los conteos de Pulse para los dos repositorios; no equivalen a 30 historias o tareas terminadas.
+
+![Sprint 4: GitHub Pulse del backend, semana del 21 al 28 de noviembre](/assets/images/chapter5/Sprint4-Backend-Pulse-Week.png)
+
+*Figura. Resumen semanal de actividad del repositorio backend. Fuente: GitHub Pulse, captura del equipo.*
+
+![Sprint 4: GitHub Pulse del frontend, semana del 21 al 28 de noviembre](/assets/images/chapter5/Sprint4-Frontend-Pulse-Week.png)
+
+*Figura. Resumen semanal de actividad del repositorio frontend. Fuente: GitHub Pulse, captura del equipo.*
+El tablero actualizado registra diez tarjetas en Done; falta incorporar el acta o registro del Planning y la Review, sus asistentes, las decisiones y los revisores por tarjeta, así como los bloqueos y aprendizajes reales de la retrospectiva. La cantidad de commits no se utiliza como medida de desempeño individual. Los resultados de entrevistas y la reevaluación heurística se actualizarán en 5.3 con respuestas verificadas.
+
 ## 5.3. Validation Interviews
 <a id="5-3-validation-interviews"></a>
 
